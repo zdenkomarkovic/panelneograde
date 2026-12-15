@@ -4,6 +4,7 @@ node_modules/
 .pnp.js
 
 # Build
+public/opt/
 .next/
 out/
 dist/

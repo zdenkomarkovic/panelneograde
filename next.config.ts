@@ -4,20 +4,21 @@ const nextConfig: NextConfig = {
   // Strict mode za React - hvata potencijalne probleme ranije
   reactStrictMode: true,
 
-  // Optimizacija slika - dodaj domene po potrebi
+  // Slike se optimizuju pri build-u (scripts/optimize-images.mjs), ne na Vercel-u
   images: {
-    remotePatterns: [
-      // Primer:
-      // {
-      //   protocol: "https",
-      //   hostname: "example.com",
-      // },
-    ],
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [384],
   },
 
   // Headers za bolju sigurnost
   async headers() {
     return [
+      {
+        source: "/opt/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+      },
       {
         source: "/(.*)",
         headers: [

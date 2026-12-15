@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "images": "node scripts/optimize-images.mjs",
+    "predev": "npm run images",
     "dev": "next dev --turbopack",
+    "prebuild": "npm run images",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -29,6 +32,7 @@
     "eslint": "^9.18.0",
     "eslint-config-next": "^15.1.7",
     "prettier": "^3.4.2",
+    "sharp": "^0.34.5",
     "typescript": "^5.7.3"
   }
 }

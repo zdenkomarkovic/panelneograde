@@ -51,7 +51,7 @@ export default function Hero() {
               fill
               className="object-cover"
               priority={i === 0}
-              quality={85}
+              sizes="100vw"
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-gray-700/60 via-gray-700/40 to-gray-700/20" />

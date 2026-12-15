@@ -68,6 +68,7 @@ export default function Products3D() {
                   alt={`3D ograda primer ${i + 1}`}
                   fill
                   className="object-cover hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 1024px) 50vw, 25vw"
                 />
               </motion.div>
             ))}
